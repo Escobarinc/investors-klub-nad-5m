@@ -122,7 +122,7 @@
         <label class="consent"><input type="checkbox" id="member-consent" name="consent" required><span>Souhlasím se zpracováním osobních údajů za účelem vyřízení žádosti.</span></label>
         <small class="consent-error" data-error-for="member-consent" aria-live="polite"></small>
         <button type="submit" class="cta dialog-submit"><span>Odeslat žádost</span>${icon.arrow}</button>
-        <p class="fine-print">Spojíme se s Vámi telefonicky nejpozději do 2 pracovních dnů od odeslání formuláře. Děkujeme za Váš zájem připojit se k naší komunitě investorů.</p>
+        <p class="fine-print">Spojíme se s Vámi telefonicky nejpozději do dvou pracovních dnů od odeslání Vaší žádosti. Děkujeme za Váš zájem o členství v našem klubu.</p>
       </form>`,
     login: `
       <h2 id="dialog-title">Přihlášení členů</h2>
@@ -203,8 +203,8 @@
         message: `Orientační výše plánované investice: ${v('volume')}`
       });
       content.innerHTML = `<div class="success-icon">${icon.check}</div>
-        <h2 id="dialog-title">Děkujeme za žádost</h2>
-        <p>Vaši žádost individuálně posoudíme a ozveme se vám. Po schválení obdržíte přihlašovací údaje do členské sekce.</p>
+        <h2 id="dialog-title">Děkujeme za Vaši žádost.</h2>
+        <p>Nejpozději do dvou pracovních dnů se s Vámi telefonicky spojíme, společně ji projdeme a následně rozhodneme o schválení Vašeho vstupu do Private Capital Circle.</p>
         ${res && res.demo ? '<p class="fine-print">Ukázkový režim: CRM zatím není připojené, údaje nebyly odeslány.</p>' : ''}
         <button type="button" class="cta dialog-submit" id="close-success">Zavřít</button>`;
       content.querySelector('#close-success').addEventListener('click', closeDialog);

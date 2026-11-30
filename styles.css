@@ -776,3 +776,37 @@ header.site-header .brand { align-self: flex-start; margin-top: 19px; }
   .ck-btn { flex: 1 1 0; width: auto; min-width: 0; height: 36px; padding: 0 8px; font-size: 12px; }
 }
 @media (min-width: 701px) { .ck-actions .ck-btn { width: 128px; min-width: 0; padding: 0 8px; } }
+
+/* Úkol 2: nižší pruh s ikonami pod úvodem */
+@media (min-width: 821px) {
+  :root { --features-height: 100px; }
+  .features-3 .feature-icon { width: 32px; height: 32px; }
+  .features-3 .feature h2 { font-size: 17px; }
+  .features-3 .feature:not(:last-child)::after { height: 48px; }
+}
+@media (min-width: 821px) and (max-height: 860px) { :root { --features-height: 84px; } .features-3 .feature-icon { width: 28px; height: 28px; } .features-3 .feature h2 { font-size: 15.5px; } }
+@media (min-width: 821px) and (max-height: 720px) { :root { --features-height: 72px; } }
+
+/* Úkol 1: karta žádosti se vejde celá i na 13" notebooku (nízké okno) */
+@media (min-width: 821px) and (max-height: 860px) {
+  .dialog-layer.is-inline .dialog-panel { padding: 20px 26px 16px; width: 400px; }
+  .dialog-layer.is-inline .dialog-panel h2 { font-size: 24px; margin-bottom: 12px; }
+  .dialog-layer.is-inline .dialog-panel h2::after { margin-top: 10px; width: 44px; }
+  .dialog-layer.is-inline .form-grid { gap: 7px; }
+  .dialog-layer.is-inline .field { gap: 2px; }
+  .dialog-layer.is-inline .field-ico input, .dialog-layer.is-inline .field-ico select { min-height: 40px; padding-top: 6px; padding-bottom: 6px; font-size: 14.5px; }
+  .dialog-layer.is-inline .field-ico > svg:first-child, .dialog-layer.is-inline .field-ico .chev { top: 20px; width: 19px; height: 19px; }
+  .dialog-layer.is-inline .field-phone .prefix { top: 4px; height: 32px; }
+  .dialog-layer.is-inline .consent { font-size: 12px; margin-top: 2px; }
+  .dialog-layer.is-inline .dialog-submit { min-height: 44px; margin-top: 4px; font-size: 14px; }
+  .dialog-layer.is-inline .fine-print { margin-top: 2px; font-size: 12px !important; line-height: 1.4 !important; }
+  .dialog-layer.is-inline .dialog-close { top: 14px; width: 32px; height: 32px; }
+}
+@media (min-width: 821px) and (max-height: 680px) {
+  .dialog-layer.is-inline .dialog-panel h2 { font-size: 21px; margin-bottom: 8px; }
+  .dialog-layer.is-inline .dialog-panel h2::after { display: none; }
+  .dialog-layer.is-inline .field-ico input, .dialog-layer.is-inline .field-ico select { min-height: 36px; }
+  .dialog-layer.is-inline .field-ico > svg:first-child, .dialog-layer.is-inline .field-ico .chev { top: 18px; }
+  .dialog-layer.is-inline .field-phone .prefix { top: 2px; }
+  .dialog-layer.is-inline .dialog-submit { min-height: 40px; }
+}
