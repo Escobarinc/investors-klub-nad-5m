@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c0d12">
+    <title>Můj účet — Private Capital Circle</title>
+  <link rel="stylesheet" href="styles.css?v=20261130b">
+  <link rel="stylesheet" href="dotaznik.css?v=20261130b">
+  <script src="club.js?v=2" defer></script>
+  <script src="subnav.js?v=20261130c" defer></script>
+  <link rel="icon" href="assets/logo/lev.png" type="image/png">
+  <script src="cookies.js?v=5" defer></script>
+  <script src="clen.js?v=2" defer></script>
+</head>
+<body data-page="ucet" class="q-page access-locked">
+  <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Private Capital Circle — úvodní stránka">
+          <img class="brand-logo" src="assets/logo/pcc.png" width="311" height="440" alt="Private Capital Circle">
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Otevřít navigaci" aria-controls="main-nav" aria-expanded="false">
+          <svg class="menu-icon menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+          <svg class="menu-icon menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Hlavní navigace">
+          <a class="nav-link" href="index.html">O klubu</a>
+          <a class="nav-link" href="index.html#projekty">Vybrané projekty</a>
+          <a class="nav-link" href="profil.html">Investiční profil</a>
+          <a class="nav-link" href="kontakt.html">Kontakt</a>
+          <a class="nav-link" href="ucet.html">Můj účet</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="login-btn when-locked" href="index.html#login">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>
+            <span>Login</span>
+          </a>
+          <button type="button" class="login-btn when-unlocked js-logout" aria-label="Odhlásit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg><span>Odhlásit</span></button>
+        </div>
+      </header>
+
+  <main class="q-main">
+    <section class="q-card contact-card" id="q-card">
+      <p class="q-eyebrow">Můj účet</p>
+      <h1 class="q-title">Můj účet</h1>
+      <div id="acc-locked" hidden>
+        <p class="q-text">Účet je dostupný členům klubu. Nejprve se přihlaste.</p>
+        <div class="q-nav"><a class="cta q-next" href="index.html#login">Přejít na přihlášení <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+      </div>
+      <div id="acc-body" hidden>
+        <dl class="acc-info"><div><dt>Jméno</dt><dd id="acc-name"></dd></div><div><dt>E-mail</dt><dd id="acc-email"></dd></div></dl>
+        <form id="pass-form" class="form-grid" novalidate>
+          <h2 class="acc-h2">Změna hesla</h2>
+          <div class="field"><label for="pass-old">Současné heslo *</label><input id="pass-old" name="pass-old" type="password" autocomplete="current-password" minlength="10" maxlength="200" required><small data-error-for="pass-old" aria-live="polite"></small></div>
+          <div class="field"><label for="pass-new">Nové heslo * (aspoň 10 znaků)</label><input id="pass-new" name="pass-new" type="password" autocomplete="new-password" minlength="10" maxlength="200" required><small data-error-for="pass-new" aria-live="polite"></small></div>
+          <div class="field"><label for="pass-new2">Nové heslo znovu *</label><input id="pass-new2" name="pass-new2" type="password" autocomplete="new-password" minlength="10" maxlength="200" required><small data-error-for="pass-new2" aria-live="polite"></small></div>
+          <button type="submit" class="cta q-next contact-submit"><span>Změnit heslo</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+          <p class="login-status" id="pass-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="q-nav acc-nav"><a class="q-prev" href="profil.html">Můj investiční profil</a><button type="button" class="q-prev js-logout">Odhlásit se</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer f-footer">
+      <div class="f-bottom">
+        <span>© 2026 Private Capital Circle · Provozovatel 9394 Group s.r.o., Československé armády 1328/9, 742 21 Kopřivnice · IČO 299 89 019</span>
+        <nav class="f-legal" aria-label="Právní informace"><a href="zasady-ochrany-osobnich-udaju.html">Ochrana osobních údajů</a><a href="zasady-cookies.html">Zásady cookies</a><a href="podminky-pouzivani.html">Podmínky používání</a><button type="button" data-open-cookies>Nastavení cookies</button><a href="kontakt.html">Kontakt</a></nav>
+      </div>
+    </footer>
+</body>
+</html>

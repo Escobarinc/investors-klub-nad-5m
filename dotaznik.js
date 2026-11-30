@@ -1,7 +1,7 @@
 /* Private Capital Circle — Private Investor Profile (dotazník pro členy).
    Zadání: „Investiční profily obou investorských klubů“, varianta 02 ALVEDOR (od 5 mil. Kč).
    Pravidla: jedna odpověď (01–03, 06–08, 10–11), 1–3 odpovědi (04, 05, 09), libovolně mnoho (12–15).
-   Odpovědi se zatím ukládají jen v prohlížeči (napojení na CRM je samostatný krok). */
+   Hotový profil se ukládá do CRM (club.js → POST /profile); rozpracované odpovědi zůstávají jako koncept v prohlížeči. */
 (() => {
   'use strict';
 
@@ -14,8 +14,6 @@
   try { answers = JSON.parse(localStorage.getItem(STORE) || '{}').answers || {}; } catch (e) { answers = {}; }
   const save = (done) => { try { localStorage.setItem(STORE, JSON.stringify({ answers, done: !!done, updated: new Date().toISOString() })); } catch (e) { /* storage blocked */ } };
 
-  let isMember = false;
-  try { isMember = localStorage.getItem('ik5m-access-granted') === '1'; } catch (e) { isMember = false; }
 
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const arrow = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
@@ -36,7 +34,7 @@
       <p class="q-eyebrow">Privátní investiční klub od 5 mil. Kč</p>
       <h1 class="q-title">Dotazník je určen členům klubu.</h1>
       <p class="q-text">Pro vyplnění investičního profilu se nejprve přihlaste do klubu.</p>
-      <div class="q-nav"><a class="cta q-next" href="index.html">Přejít na přihlášení ${arrow}</a></div>`);
+      <div class="q-nav"><a class="cta q-next" href="index.html#login">Přejít na přihlášení ${arrow}</a></div>`);
   }
 
   const allQuestions = blocks.flatMap((b) => b.questions);
@@ -134,13 +132,27 @@
       if (!ok && !firstMissing) firstMissing = fs;
     });
     if (firstMissing) { firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    save(true);
-    renderDone();
+    const btn = form.querySelector('button[type=submit]');
+    let err = form.querySelector('.q-save-error');
+    if (!err) { err = document.createElement('p'); err.className = 'q-error q-save-error'; err.setAttribute('role', 'alert'); btn.closest('.q-nav').before(err); }
+    err.textContent = ''; btn.disabled = true;
+    save(false); // koncept zůstává v prohlížeči, kdyby uložení selhalo
+    window.PCC_CLUB.saveProfile(answers).then(() => { save(true); renderDone(); }).catch((ex) => {
+      btn.disabled = false;
+      err.textContent = (ex && ex.message ? ex.message + ' ' : '') + 'Vaše odpovědi zůstaly uložené, zkuste to prosím znovu.';
+      if (ex && ex.status === 401) renderLocked();
+    });
   });
 
   card.addEventListener('click', (e) => {
     if (e.target.closest('[data-edit]')) { e.preventDefault(); renderForm(); }
   });
 
-  if (isMember) renderForm(); else renderLocked();
+  // Ochrana stránky: nepřihlášenému ukázat přihlášení. Přihlášenému načíst profil z CRM (pokud nemá koncept).
+  card.innerHTML = '<p class="q-text">Načítám…</p>';
+  window.PCC_CLUB.me().then(async (m) => {
+    if (!m) { renderLocked(); return; }
+    if (!Object.keys(answers).length) { try { answers = (await window.PCC_CLUB.getProfile()).odpovedi || {}; } catch (e) { /* bez profilu */ } }
+    renderForm();
+  }).catch(() => renderLocked());
 })();

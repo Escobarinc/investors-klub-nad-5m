@@ -7,7 +7,6 @@
 
   /* Přihlášení je zatím jen ukázkové (statický web nemá server pro účty):
    * přijme jakékoli vyplněné údaje. Skutečné účty členů se napojí později. */
-  const ACCESS_KEY = 'ik5m-access-granted';
 
   const layer = document.getElementById('dialog-layer');
   const panel = document.getElementById('dialog-panel');
@@ -25,7 +24,6 @@
     document.body.classList.toggle('access-locked', !on);
     document.body.classList.toggle('is-member', on);
     members.hidden = !on;
-    try { on ? localStorage.setItem(ACCESS_KEY, '1') : localStorage.removeItem(ACCESS_KEY); } catch (e) {}
     if (!quiet) window.scrollTo({ top: 0, behavior: 'smooth' });
     if (on && window.__ikRevealCheck) setTimeout(window.__ikRevealCheck, 50);
   }
@@ -131,6 +129,7 @@
         ${field('login-password', 'password', 'password', 'Heslo', 'lock', 'autocomplete="current-password" maxlength="200"')}
         <p class="form-error" id="login-error" role="alert" hidden>Vyplňte e-mail a heslo.</p>
         <button type="submit" class="cta dialog-submit"><span>Přihlásit se</span>${icon.arrow}</button>
+        <p class="fine-print"><a class="link-btn" href="zapomenute-heslo.html">Zapomenuté heslo?</a></p>
         <p class="fine-print">Přístup do členské sekce získáte po schválení vaší žádosti. <button type="button" class="link-btn" data-open="membership">Požádat o přístup</button></p>
       </form>`
   };
@@ -218,13 +217,20 @@
     }
   }
 
-  function submitLogin(form) {
+  // Přihlášení přes CRM (club.js); v ukázkovém režimu stačí vyplnit cokoli.
+  async function submitLogin(form) {
     const email = form.elements.email, pass = form.elements.password;
-    const ok = email.value.trim() && pass.value;
-    form.querySelector('#login-error').hidden = !!ok;
-    if (!ok) { (email.value.trim() ? pass : email).focus(); return; }
-    closeDialog();
-    setLoggedIn(true);
+    const err = form.querySelector('#login-error');
+    const btn = form.querySelector('.dialog-submit');
+    if (!email.value.trim() || !pass.value) { err.textContent = 'Vyplňte e-mail a heslo.'; err.hidden = false; (email.value.trim() ? pass : email).focus(); return; }
+    err.hidden = true; btn.disabled = true;
+    try {
+      await window.PCC_CLUB.login(email.value.trim(), pass.value);
+      closeDialog();
+      setLoggedIn(true);
+    } catch (e) {
+      err.textContent = e.message || 'Nesprávný e-mail nebo heslo.'; err.hidden = false; pass.value = ''; pass.focus();
+    } finally { btn.disabled = false; }
   }
 
   async function submitContact(form) {
@@ -259,7 +265,7 @@
     if (event.target.closest('[data-dismiss]')) { closeDialog(); return; }
     if (!layer.hidden && layer.classList.contains('is-inline') && !event.composedPath().includes(panel)) closeDialog();
   });
-  document.querySelectorAll('.js-logout').forEach((b) => b.addEventListener('click', () => { setLoggedIn(false); closeMenu(); }));
+  document.querySelectorAll('.js-logout').forEach((b) => b.addEventListener('click', async () => { closeMenu(); await window.PCC_CLUB.logout(); setLoggedIn(false); }));
 
   content.addEventListener('submit', (event) => {
     const form = event.target;
@@ -318,7 +324,8 @@
   });
   window.addEventListener('resize', () => { if (window.innerWidth > 820) closeMenu(); });
 
-  try { if (localStorage.getItem(ACCESS_KEY) === '1') setLoggedIn(true, true); } catch (e) {}
+  // Stav přihlášení se zjišťuje z CRM (GET /me), v ukázkovém režimu z prohlížeče.
+  window.PCC_CLUB.me().then((m) => { if (m) setLoggedIn(true, true); }).catch(() => {});
   // Odkazy z ostatních stránek (patička, právní stránky): index.html#kontakt, #projekty, #zadost, #login
   if (location.hash === '#kontakt') location.replace('kontakt.html');
   const HASH = { '#projekty': 'projects', '#zadost': 'membership', '#login': 'login' };

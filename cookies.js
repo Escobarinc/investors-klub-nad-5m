@@ -9,8 +9,8 @@
   const INVENTAR = {
     nezbytne: [
       ['pcc-cookies', '9394 Group s.r.o.', 'Uložení nastavení soukromí, zvolených kategorií, verze a času rozhodnutí.', '12 měsíců platnosti volby; lokální úložiště prohlížeče.'],
-      ['ik5m-access-granted', '9394 Group s.r.o.', 'Zapamatování přihlášení člena klubu v prohlížeči.', 'Do odhlášení; lokální úložiště prohlížeče.'],
-      ['ik5m-investicni-profil', '9394 Group s.r.o.', 'Uložení odpovědí z investičního dotazníku v prohlížeči.', 'Do smazání; lokální úložiště prohlížeče.']
+      ['pcc_member', '9394 Group s.r.o.', 'Přihlášení člena klubu (zabezpečená relace, HttpOnly cookie).', '30 dní od posledního použití nebo do odhlášení.'],
+      ['ik5m-investicni-profil', '9394 Group s.r.o.', 'Koncept rozpracovaných odpovědí investičního dotazníku v prohlížeči.', 'Do smazání; lokální úložiště prohlížeče.']
     ],
     analyticke: [
       ['clx_v', 'CLARIX CRM (9394 Group s.r.o.)', 'Rozlišení opakované návštěvy a přiřazení poptávky ke zdroji návštěvy.', 'Do smazání; lokální úložiště prohlížeče.'],

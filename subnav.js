@@ -1,14 +1,17 @@
-/* Private Capital Circle — hlavička na podstránkách: stav člena (menu / Login / Odhlásit) a mobilní menu. */
+/* Private Capital Circle — hlavička na podstránkách: stav člena (menu / Login / Odhlásit) a mobilní menu.
+   Potřebuje club.js (načíst dřív). */
 (() => {
   'use strict';
-  const KEY = 'ik5m-access-granted';
-  let member = false;
-  try { member = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage blocked */ }
-  document.body.classList.toggle('access-locked', !member);
-  document.body.classList.toggle('is-member', member);
+  // Stav přihlášení z CRM (club.js → GET /me); v ukázkovém režimu z prohlížeče.
+  const setMember = (member) => {
+    document.body.classList.toggle('access-locked', !member);
+    document.body.classList.toggle('is-member', member);
+  };
+  setMember(false);
+  if (window.PCC_CLUB) window.PCC_CLUB.me().then((m) => setMember(!!m)).catch(() => setMember(false));
 
-  document.querySelectorAll('.js-logout').forEach((b) => b.addEventListener('click', () => {
-    try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
+  document.querySelectorAll('.js-logout').forEach((b) => b.addEventListener('click', async () => {
+    if (window.PCC_CLUB) await window.PCC_CLUB.logout();
     location.href = 'index.html';
   }));
 

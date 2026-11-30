@@ -15,16 +15,16 @@ Náhled: `.claude/launch.json` → `investors-klub-nad-5m` (port 8786).
 - Bez klíče formulář funguje jako ukázka a nic neodesílá (v potvrzení je to napsané).
 - Měřicí kód se načítá až při odeslání žádosti, ne při běžné návštěvě.
 
-## Login a sekce pro členy (zatím ukázkové)
+## Členská zóna (fáze F1) – přihlášení přes CRM
 
-Vpravo nahoře je „Login“. Přihlášení zatím přijme jakékoli vyplněné údaje (statický web nemá server pro účty).
-Po přihlášení zmizí úvod a zobrazí se menu (O klubu, Vybrané projekty, Investiční profil, Kontakt) a sekce pro členy `#klub`.
+Ostré přihlášení členů přes CLARIX CRM, modul Kluby (club_id `pcc`, cookie `pcc_member`).
 
-- `dotaznik.html` – Private Investor Profile (varianta ALVEDOR, 15 otázek na jedné stránce), odpovědi se ukládají jen v prohlížeči.
-- `profil.html` – přehled odpovědí.
-- `kontakt.html` – samostatná stránka s formulářem a preferovaným časem spojení, odesílá se jako lead do CRM (`formular: 'Kontakt'`).
-
-Skutečné účty schválených členů a uložení profilu do CRM bude potřeba napojit na server.
+- Web volá CRM jen přes vlastní adresu `/crm-api/club/pcc/…`. Na Renderu u služby `investors-klub-nad-5m` je pravidlo Rewrite `/crm-api/*` → `https://clarix-crm.onrender.com/api/*`.
+- `club.js` – veškerá komunikace s CRM (me, login, logout, invite, register, password/forgot|reset|change, profile). `MODE = 'crm'`; pro vývoj bez CRM `?klub=demo`.
+- Stránky: `registrace.html?t=…` (odkaz z pozvánky), `zapomenute-heslo.html`, `nove-heslo.html?t=…`, `ucet.html` (Můj účet), `podminky-clenstvi.html` (zatím zástupný text), logika v `clen.js`.
+- Dotazník (`dotaznik.html`) ukládá hotový profil do CRM, koncept zůstává v prohlížeči; `profil.html` čte profil z CRM. Klub, dotazník, profil a účet nepřihlášenému ukážou přihlášení.
+- Schválení člena: v CRM na kartě leadu „Schválit do klubu“. Pozvánku posílá CRM ze schránky info@privatecapitalcircle.cz v Poště (dokud není nastavená, CRM nabídne odkaz ke zkopírování).
+- API popis: repo CRM `NAVOD-KLUBY-API.md`.
 
 ## Podklady
 

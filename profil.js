@@ -1,34 +1,31 @@
-/* Private Capital Circle — přehled investičního profilu (co člen odpověděl v dotazníku). */
+/* Private Capital Circle — přehled investičního profilu: odpovědi z CRM (club.js → GET /profile). */
 (() => {
   'use strict';
 
-  const { blocks, STORE } = window.IC_PROFILE;
+  const { blocks } = window.IC_PROFILE;
   const card = document.getElementById('q-card');
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const arrow = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
-
-  let isMember = false;
-  let data = null;
-  try {
-    isMember = localStorage.getItem('ik5m-access-granted') === '1';
-    data = JSON.parse(localStorage.getItem(STORE) || 'null');
-  } catch (e) { /* storage blocked */ }
-
-  const answers = (data && data.answers) || {};
-  const all = blocks.flatMap((b) => b.questions);
-  const answered = all.filter((q) => (answers[q.id] || []).length).length;
 
   function render(html) {
     card.innerHTML = html;
     card.classList.add('is-in');
   }
 
-  if (!isMember) {
+  card.innerHTML = '<p class="q-text">Načítám…</p>';
+  (async () => {
+  let m = null, data = null;
+  try { m = await window.PCC_CLUB.me(); } catch (e) { m = null; }
+  if (m) { try { data = await window.PCC_CLUB.getProfile(); } catch (e) { data = null; } }
+  const answers = (data && data.odpovedi) || {};
+  const all = blocks.flatMap((b) => b.questions);
+  const answered = all.filter((q) => (answers[q.id] || []).length).length;
+  if (!m) {
     render(`
       <p class="q-eyebrow">Privátní investiční klub od 5 mil. Kč</p>
       <h1 class="q-title">Profil je dostupný členům klubu.</h1>
       <p class="q-text">Pro zobrazení investičního profilu se nejprve přihlaste do klubu.</p>
-      <div class="q-nav"><a class="cta q-next" href="index.html">Přejít na přihlášení ${arrow}</a></div>`);
+      <div class="q-nav"><a class="cta q-next" href="index.html#login">Přejít na přihlášení ${arrow}</a></div>`);
     return;
   }
 
@@ -74,4 +71,5 @@
       <a class="q-prev" href="index.html#klub">Zpět do klubu</a>
       <a class="cta q-next" href="dotaznik.html">Upravit odpovědi ${arrow}</a>
     </div>`);
+  })();
 })();
