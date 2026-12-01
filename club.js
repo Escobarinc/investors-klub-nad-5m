@@ -20,6 +20,7 @@ window.PCC_CLUB = (() => {
   const DEMO_KEY = 'ik5m-access-granted';
   const DEMO_PROFILE = 'ik5m-investicni-profil';
   const EMAIL = 'info@privatecapitalcircle.cz';
+  const TERMS_VERSION = '1.0'; // verze Podmínek členství (podminky-clenstvi.html) – při změně podmínek zvýšit
   let csrf = '';
   let meCache;
 
@@ -74,7 +75,7 @@ window.PCC_CLUB = (() => {
 
   async function register(t, heslo, souhlas) {
     if (MODE === 'demo') { await pause(); demoSet(true); meCache = undefined; return me(); }
-    await api('POST', '/register', { t, heslo, souhlas_podminky: !!souhlas });
+    await api('POST', '/register', { t, heslo, souhlas_podminky: !!souhlas, podminky_verze: TERMS_VERSION });
     meCache = undefined; return me(true);
   }
 
