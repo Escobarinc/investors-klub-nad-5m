@@ -46,7 +46,7 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const a = $('reg-pass').value, b = $('reg-pass2').value;
-      const ok = [setErr(form, 'reg-pass', C.checkPassword(a)), setErr(form, 'reg-pass2', a.length >= 10 && a !== b ? 'Hesla se neshodují.' : ''), setErr(form, 'reg-terms', $('reg-terms').checked ? '' : 'Pro dokončení registrace je potřeba souhlas s Podmínkami členství.')].every(Boolean);
+      const ok = [setErr(form, 'reg-pass', C.checkPassword(a)), setErr(form, 'reg-pass2', a.length >= 10 && a !== b ? 'Hesla se neshodují.' : ''), setErr(form, 'reg-terms', $('reg-terms').checked ? '' : 'Pro dokončení registrace je potřeba souhlas s Podmínkami používání a členství.')].every(Boolean);
       if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
       busy(form, true, 'Ukládám…');
       try { await C.register(token, a, true); location.href = 'index.html#klub'; }

@@ -20,7 +20,7 @@ window.PCC_CLUB = (() => {
   const DEMO_KEY = 'ik5m-access-granted';
   const DEMO_PROFILE = 'ik5m-investicni-profil';
   const EMAIL = 'info@privatecapitalcircle.cz';
-  const TERMS_VERSION = '1.0'; // verze Podmínek členství (podminky-clenstvi.html) – při změně podmínek zvýšit
+  const TERMS_VERSION = '2.1'; // verze Podmínek používání a členství (podminky-pouzivani-a-clenstvi.html) – při změně podmínek zvýšit
   let csrf = '';
   let meCache;
 

@@ -28,7 +28,7 @@ window.IK_CRM = (() => {
 
   async function sendLead(data) {
     if (!CRM.key) return { demo: true };
-    if (window.clarixTrack && typeof window.clarixTrack.lead === 'function') {
+    if (!data.direct && window.clarixTrack && typeof window.clarixTrack.lead === 'function') {
       const r = await window.clarixTrack.lead(data);
       if (r && r.error) throw new Error(r.error);
       return r;

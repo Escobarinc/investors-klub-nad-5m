@@ -42,9 +42,9 @@
     `<div class="field field-ico">${icon[ico]}<input id="${id}" name="${name}" type="${type}" placeholder="${ph}" aria-label="${ph}" required ${extra}><small data-error-for="${id}" aria-live="polite"></small></div>`;
 
   // Telefon: předvolba CZ/SK + přesně 9 číslic; e-mail: jméno@doména.koncovka
-  const PREFIX = '<select class="prefix" name="prefix" aria-label="Předvolba"><option value="+420">CZ +420</option><option value="+421">SK +421</option></select>';
+  const PREFIX = '<select class="prefix" name="prefix" aria-label="Předvolba"><option value="+420">+420</option><option value="+421">+421</option></select>';
   const phoneField = (id) =>
-    `<div class="field field-ico field-phone">${icon.phone}${PREFIX}<input id="${id}" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="123 456 789" aria-label="Telefonní číslo (9 číslic)" maxlength="11" required><small data-error-for="${id}" aria-live="polite"></small></div>`;
+    `<div class="field field-ico field-phone">${icon.phone}${PREFIX}<input id="${id}" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Telefonní číslo" aria-label="Telefonní číslo (9 číslic)" maxlength="11" required><small data-error-for="${id}" aria-live="polite"></small></div>`;
   const phoneDigits = (el) => {
     let d = el.value.replace(/\D/g, '');
     const pre = (el.form && el.form.elements.prefix ? el.form.elements.prefix.value : '+420').slice(1);
@@ -67,14 +67,12 @@
   const dialogs = {
     about: `
       <h2 id="dialog-title">O Private Capital Circle</h2>
-      <p>Privátní investiční klub od 5 mil. Kč. Projekty představujeme individuálně, s ohledem na investiční cíle a preference každého člena.</p>
-      <ul class="facts"><li>Privátní investiční přístup</li><li>Individuální představení projektů</li><li>Diskrétnost a profesionalita</li></ul>`,
+      <p>Private Capital Circle propojuje členy se společnostmi působícími v oblasti investic a developmentu. Členství podléhá individuálnímu schválení.</p>
+      <ul class="facts"><li>Přímé kontakty</li><li>Investice a development</li><li>Individuální přístup</li><li>Schvalované členství</li></ul>`,
     projects: `
-      <h2 id="dialog-title">Vybrané projekty</h2>
-      <p>Projekty Vám představíme osobně v návaznosti na vaše preference uvedené v investičním profilu.</p>
-      <p>Automatickou provázanost připravujeme v nejbližší době – poté se Vám zde automaticky budou zobrazovat nové příležitosti spolu s notifikací na Váš e-mail.</p>
-      <p>Na řešení intenzivně pracujeme – děkujeme za pochopení.</p>
-      <button type="button" class="cta dialog-submit dialog-action" data-scroll="top"><span>Zpět</span>${icon.arrow}</button>`,
+      <h2 id="dialog-title">Přímé kontakty</h2>
+      <p>Máte zájem o přímý kontakt? Napište nám, jaká oblast Vás zajímá. Ozveme se Vám a probereme další postup.</p>
+      <div class="dialog-buttons"><a class="cta dialog-submit" href="kontakt.html"><span>Požádat o kontakt</span>${icon.arrow}</a><button type="button" class="dialog-back" data-scroll="top">Zpět</button></div>`,
     contact: () => {
       // Pracovní dny (po–pá) na 3 týdny dopředu, časy po půlhodinách 9:00–19:00
       const days = [];
@@ -116,11 +114,10 @@
         ${field('member-name', 'name', 'text', 'Jméno a příjmení', 'person', 'autocomplete="name" maxlength="100"')}
         ${phoneField('member-phone')}
         ${field('member-email', 'email', 'email', 'E-mail', 'mail', 'autocomplete="email" maxlength="200"')}
-        <div class="field field-ico">${icon.coins}<select id="member-volume" name="volume" required aria-label="Orientační výše plánované investice"><option value="">Orientační výše plánované investice</option><option>5–10 mil. Kč</option><option>10–25 mil. Kč</option><option>25–50 mil. Kč</option><option>Více než 50 mil. Kč</option></select>${icon.chev}<small data-error-for="member-volume" aria-live="polite"></small></div>
-        <label class="consent"><input type="checkbox" id="member-consent" name="consent" required><span>Souhlasím se zpracováním osobních údajů za účelem vyřízení žádosti.</span></label>
-        <small class="consent-error" data-error-for="member-consent" aria-live="polite"></small>
+        <div class="field field-ico field-volume">${icon.coins}<label for="member-volume">Orientační výše uvažované investice (nepovinné)</label><select id="member-volume" name="volume"><option value="">Vyberte rozmezí</option><option>5–10 mil. Kč</option><option>10–25 mil. Kč</option><option>25–50 mil. Kč</option><option>Více než 50 mil. Kč</option></select>${icon.chev}</div>
+        <p class="form-info">Odesláním žádosti berete na vědomí, že Vás budeme kontaktovat za účelem posouzení vstupu do klubu. Zpracování údajů se řídí <a href="zasady-ochrany-osobnich-udaju.html" target="_blank" rel="noopener">Zásadami ochrany osobních údajů</a>.</p>
         <button type="submit" class="cta dialog-submit"><span>Odeslat žádost</span>${icon.arrow}</button>
-        <p class="fine-print">Spojíme se s Vámi telefonicky nejpozději do dvou pracovních dnů od odeslání Vaší žádosti. Děkujeme za Váš zájem o členství v našem klubu.</p>
+        <p class="fine-print form-note">Spojíme se s Vámi telefonicky do dvou pracovních dnů.</p>
       </form>`,
     login: `
       <h2 id="dialog-title">Přihlášení členů</h2>
@@ -197,9 +194,8 @@
         name: v('name'),
         email: v('email'),
         phone: `${form.elements.prefix.value} ${fmt9(phoneDigits(form.elements.phone).d)}`,
-        consent: true,
         formular: FORM_NAME,
-        message: `Orientační výše plánované investice: ${v('volume')}`
+        message: `Orientační výše uvažované investice: ${v('volume') || 'neuvedeno'}`
       });
       content.innerHTML = `<div class="success-icon">${icon.check}</div>
         <h2 id="dialog-title">Děkujeme za Vaši žádost.</h2>
